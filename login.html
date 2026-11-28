@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles/main.css">
+
   <style>
     .login-wrap {
       min-height: 75vh;
@@ -19,6 +19,7 @@
       place-items: center;
       padding: 35px 16px;
     }
+
     .login-card {
       width: 100%;
       max-width: 430px;
@@ -28,23 +29,27 @@
       border-radius: 20px;
       box-shadow: var(--shadow);
     }
+
     .login-brand {
       color: var(--navy);
       font-size: 12px;
       font-weight: 900;
       letter-spacing: 2px;
     }
+
     .login-card h1 {
       margin: 25px 0 10px;
       color: var(--black);
       font-size: 27px;
       letter-spacing: -1px;
     }
-    .login-desc, .login-help {
+
+    .login-desc {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.8;
     }
+
     .login-card label {
       display: block;
       margin: 23px 0 8px;
@@ -52,6 +57,7 @@
       font-size: 12px;
       font-weight: 700;
     }
+
     .login-card input {
       width: 100%;
       padding: 14px;
@@ -61,6 +67,7 @@
       font: inherit;
       font-size: 14px;
     }
+
     .login-card button {
       width: 100%;
       margin-top: 16px;
@@ -73,16 +80,24 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .login-card button:disabled {
       opacity: .6;
       cursor: wait;
     }
+
+    .login-card .logout-button {
+      background: #eee9e2;
+      color: var(--navy);
+    }
+
     #login-message {
       margin-top: 16px;
       font-size: 12px;
       line-height: 1.7;
       overflow-wrap: anywhere;
     }
+
     .login-back {
       display: inline-block;
       margin-top: 22px;
@@ -91,39 +106,86 @@
       font-weight: 700;
       text-decoration: none;
     }
+
+    .user-email {
+      margin-top: 15px;
+      padding: 13px;
+      background: #eee9e2;
+      border-radius: 10px;
+      color: var(--navy);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
     @media(max-width: 480px) {
-      .login-card { padding: 25px 20px; }
+      .login-card {
+        padding: 25px 20px;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="page-shell login-wrap">
     <section class="login-card">
+
       <div class="login-brand">BUKUDIAN PINTER</div>
 
-      <h1>Selamat datang kembali.</h1>
-      <p class="login-desc">
-        Masukkan email kamu. Kami akan mengirimkan tautan masuk
-        tanpa perlu menggunakan password.
-      </p>
+      <!-- STATUS PEMERIKSAAN -->
+      <div id="loading-state">
+        <h1>Memeriksa akun...</h1>
+        <p class="login-desc">Mohon tunggu sebentar.</p>
+      </div>
 
-      <form id="login-form">
-        <label for="email">Alamat email</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="nama@email.com"
-          autocomplete="email"
-          required
-        >
-        <button type="submit" id="login-button">
-          Kirim Tautan Masuk
+      <!-- PENGGUNA BELUM LOGIN -->
+      <div id="logged-out" hidden>
+        <h1>Selamat datang di Bukudian Pinter.</h1>
+
+        <p class="login-desc">
+          Satu ruang untuk menemukan inspirasi,
+          memperluas pengetahuan, dan mengembangkan potensi diri.
+          Masukkan alamat email untuk melanjutkan.
+        </p>
+
+        <form id="login-form">
+          <label for="email">Alamat email</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="nama@email.com"
+            autocomplete="email"
+            required
+          >
+
+          <button type="submit" id="login-button">
+            Kirim Tautan Masuk
+          </button>
+        </form>
+      </div>
+
+      <!-- PENGGUNA SUDAH LOGIN -->
+      <div id="logged-in" hidden>
+        <h1>Senang melihatmu kembali!</h1>
+
+        <p class="login-desc">
+          Kamu sudah berhasil masuk ke akun Bukudian Pinter.
+          Selamat melanjutkan perjalanan belajarmu.
+        </p>
+
+        <div class="user-email" id="user-email"></div>
+
+        <button type="button" id="logout-button" class="logout-button">
+          Keluar dari akun
         </button>
-      </form>
+      </div>
 
       <p id="login-message" role="status" aria-live="polite"></p>
 
-      <a class="login-back" href="index.html">← Kembali ke beranda</a>
+      <a class="login-back" href="index.html">
+        ← Kembali ke beranda
+      </a>
+
     </section>
   </main>
 
@@ -142,9 +204,54 @@
       SUPABASE_PUBLISHABLE_KEY
     );
 
+    const loadingState = document.getElementById("loading-state");
+    const loggedOut = document.getElementById("logged-out");
+    const loggedIn = document.getElementById("logged-in");
     const form = document.getElementById("login-form");
     const button = document.getElementById("login-button");
+    const logoutButton = document.getElementById("logout-button");
     const message = document.getElementById("login-message");
+    const userEmail = document.getElementById("user-email");
+
+    function showUser(session) {
+      loadingState.hidden = true;
+      loggedOut.hidden = !!session;
+      loggedIn.hidden = !session;
+
+      if (session) {
+        userEmail.textContent = session.user.email;
+      } else {
+        userEmail.textContent = "";
+      }
+    }
+
+    async function checkSession() {
+      try {
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        showUser(data.session);
+      } catch (error) {
+        loadingState.hidden = true;
+        loggedOut.hidden = false;
+        loggedIn.hidden = true;
+
+        message.textContent =
+          "Gagal memeriksa sesi: " + error.message;
+      }
+    }
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (
+        event === "INITIAL_SESSION" ||
+        event === "SIGNED_IN" ||
+        event === "SIGNED_OUT" ||
+        event === "TOKEN_REFRESHED"
+      ) {
+        showUser(session);
+      }
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -167,16 +274,35 @@
         if (error) throw error;
 
         message.textContent =
-          "Permintaan berhasil dikirim. Periksa email kamu dan klik tautan masuk dari Supabase.";
+          "Tautan masuk telah dikirim. Silakan periksa email kamu.";
       } catch (error) {
         message.textContent =
-          "Belum berhasil mengirim: " + error.message;
+          "Pengiriman belum berhasil: " + error.message;
       } finally {
         button.disabled = false;
         button.textContent = "Kirim Tautan Masuk";
       }
     });
+
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      message.textContent = "";
+
+      try {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw error;
+
+        message.textContent = "Kamu telah keluar dari akun.";
+      } catch (error) {
+        message.textContent =
+          "Gagal keluar: " + error.message;
+      } finally {
+        logoutButton.disabled = false;
+      }
+    });
+
+    await checkSession();
   </script>
 </body>
 </html>
-

@@ -853,3 +853,23 @@ img {
   outline: 3px solid rgba(73, 97, 141, .35);
   outline-offset: 3px;
    }
+
+.login-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.login-entry:hover {
+  background: var(--terracotta);
+  transform: translateY(-2px);
+}

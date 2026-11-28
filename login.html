@@ -1,1 +1,182 @@
-login.html
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ed">
+  <title>Masuk | Bukudian Pinter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .login-wrap {
+      min-height: 75vh;
+      display: grid;
+      place-items: center;
+      padding: 35px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .login-brand {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .login-card h1 {
+      margin: 25px 0 10px;
+      color: var(--black);
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+    .login-desc, .login-help {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .login-card label {
+      display: block;
+      margin: 23px 0 8px;
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font: inherit;
+      font-size: 14px;
+    }
+    .login-card button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--navy);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-card button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+    #login-message {
+      margin-top: 16px;
+      font-size: 12px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+    .login-back {
+      display: inline-block;
+      margin-top: 22px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    @media(max-width: 480px) {
+      .login-card { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell login-wrap">
+    <section class="login-card">
+      <div class="login-brand">BUKUDIAN PINTER</div>
+
+      <h1>Selamat datang kembali.</h1>
+      <p class="login-desc">
+        Masukkan email kamu. Kami akan mengirimkan tautan masuk
+        tanpa perlu menggunakan password.
+      </p>
+
+      <form id="login-form">
+        <label for="email">Alamat email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="nama@email.com"
+          autocomplete="email"
+          required
+        >
+        <button type="submit" id="login-button">
+          Kirim Magic Link
+        </button>
+      </form>
+
+      <p id="login-message" role="status" aria-live="polite"></p>
+
+      <a class="login-back" href="index.html">← Kembali ke beranda</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+      "https://dkvvsmcljgljkiqenoic.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "TEMPEL_PUBLISHABLE_KEY_DI_SINI";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const form = document.getElementById("login-form");
+    const button = document.getElementById("login-button");
+    const message = document.getElementById("login-message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+
+      button.disabled = true;
+      button.textContent = "Mengirim...";
+      message.textContent = "";
+
+      try {
+        const { error } = await supabase.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo:
+              "https://temuin-id.github.io/bukudianpinter/auth/callback.html"
+          }
+        });
+
+        if (error) throw error;
+
+        message.textContent =
+          "Permintaan berhasil dikirim. Periksa email kamu dan klik tautan masuk dari Supabase.";
+      } catch (error) {
+        message.textContent =
+          "Belum berhasil mengirim: " + error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Kirim Magic Link";
+      }
+    });
+  </script>
+</body>
+</html>
+

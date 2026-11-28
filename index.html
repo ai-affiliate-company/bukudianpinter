@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bukudianpinter - Resource Hub untuk ebook, panduan, dan produk digital.">
-  <title>Bukudianpinter | Resource Hub</title>
+
+  <meta name="description" content="Bukudianpinter - pusat koleksi ebook, panduan, dan materi digital.">
+
+  <title>Bukudianpinter | Digital Resource Hub</title>
+
   <link rel="stylesheet" href="styles/main.css">
 </head>
 
@@ -14,7 +16,10 @@
   <!-- HEADER -->
   <header class="header">
     <div class="container header-content">
-      <a href="#" class="logo">bukudianpinter<span>.</span></a>
+
+      <a href="index.html" class="logo">
+        bukudian<span>pinter</span>
+      </a>
 
       <nav class="navigation">
         <a href="#beranda">Beranda</a>
@@ -22,123 +27,155 @@
         <a href="#tentang">Tentang</a>
       </nav>
 
-      <a href="#koleksi" class="header-button">Jelajahi</a>
+      <a href="#koleksi" class="header-button">
+        Jelajahi
+      </a>
+
     </div>
   </header>
 
   <!-- HERO -->
-  <main>
-    <section class="hero" id="beranda">
-      <div class="container">
-        <p class="eyebrow">DIGITAL RESOURCE HUB</p>
+  <section class="hero" id="beranda">
+    <div class="container">
 
-        <h1>
-          Satu tempat untuk
-          <span>bertumbuh dan belajar.</span>
-        </h1>
+      <span class="eyebrow">
+        DIGITAL RESOURCE HUB
+      </span>
 
-        <p class="hero-description">
-          Temukan ebook, panduan praktis, dan berbagai
-          sumber belajar digital untuk mengembangkan
-          pengetahuan dan kemampuanmu.
-        </p>
+      <h1>
+        Temukan Pengetahuan.
+        Kembangkan Potensi.
+      </h1>
 
-        <a href="#koleksi" class="primary-button">
-          Jelajahi Koleksi
-        </a>
-      </div>
-    </section>
+      <p class="hero-description">
+        Satu tempat untuk menemukan ebook,
+        panduan praktis, dan berbagai sumber
+        belajar digital yang bermanfaat.
+      </p>
 
-    <!-- KOLEKSI -->
-    <section class="collection" id="koleksi">
-      <div class="container">
+      <a href="#koleksi" class="primary-button">
+        Jelajahi Koleksi
+      </a>
 
-        <div class="section-heading">
-          <p class="eyebrow">RESOURCE LIBRARY</p>
-          <h2>Koleksi Saya</h2>
-          <p>
-            Temukan berbagai materi yang tersedia
-            untuk mendukung perjalanan belajarmu.
-          </p>
-        </div>
+    </div>
+  </section>
 
-        <!-- FILTER -->
-        <div class="category-list">
-          <button class="category active" data-category="semua">
-            Semua
-          </button>
+  <!-- COLLECTION -->
+  <section class="collection" id="koleksi">
 
-          <button class="category" data-category="ebook">
-            Ebook
-          </button>
+    <div class="container">
 
-          <button class="category" data-category="panduan">
-            Panduan
-          </button>
+      <div class="section-heading">
+        <span class="eyebrow">OUR COLLECTION</span>
 
-          <button class="category" data-category="premium">
-            Premium
-          </button>
-        </div>
-
-        <!-- PRODUCT CARD -->
-        <div class="product-grid">
-
-          <article class="product-card" data-category="ebook">
-
-            <div class="product-cover">
-              <img
-                src="assets/images/ketika-hati-bingung.jpg"
-                alt="Cover ebook Ketika Hati Bingung"
-              >
-              <span class="product-label">EBOOK</span>
-            </div>
-
-            <div class="product-info">
-              <p class="product-category">Pengembangan Diri</p>
-
-              <h3>Ketika Hati Bingung</h3>
-
-              <p>
-                Panduan memahami istikharah dan
-                menemukan ketenangan dalam mengambil keputusan.
-              </p>
-
-              <a href="products/ketikahati.html" class="product-button">
-                Lihat Materi →
-              </a>
-            </div>
-
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="tentang">
-      <div class="container">
-        <p class="eyebrow">TENTANG BUKUDIANPINTER</p>
-
-        <h2>Belajar lebih mudah, mulai dari satu tempat.</h2>
+        <h2>Jelajahi Koleksi</h2>
 
         <p>
-          Bukudianpinter adalah pusat sumber belajar digital
-          yang menyediakan ebook, panduan, dan berbagai
-          materi untuk membantu proses belajar.
+          Temukan materi digital sesuai kebutuhanmu.
         </p>
       </div>
-    </section>
 
-  </main>
+      <!-- CATEGORY FILTER -->
+      <div class="category-list">
+
+        <button class="category active"
+          data-category="semua">
+          Semua
+        </button>
+
+        <button class="category"
+          data-category="ebook">
+          Ebook
+        </button>
+
+        <button class="category"
+          data-category="panduan">
+          Panduan
+        </button>
+
+        <button class="category"
+          data-category="premium">
+          Premium
+        </button>
+
+      </div>
+
+      <!-- PRODUCT GRID -->
+      <div class="product-grid">
+
+        <article class="product-card"
+          data-category="ebook">
+
+          <img
+            src="assets/images/ketika-hati-bingung.jpg"
+            alt="Cover ebook Ketika Hati Bingung"
+            class="product-cover"
+          >
+
+          <div class="product-info">
+
+            <span class="product-label">
+              EBOOK DIGITAL
+            </span>
+
+            <h3>Ketika Hati Bingung</h3>
+
+            <p class="product-category">
+              Panduan Istikharah dan Pilihan Hidup
+            </p>
+
+            <p>
+              <strong>Rp35.000</strong>
+            </p>
+
+            <a
+              href="products/ketikahati.html"
+              class="product-button"
+            >
+              Lihat Detail →
+            </a>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="tentang">
+
+    <div class="container">
+
+      <span class="eyebrow">
+        ABOUT US
+      </span>
+
+      <h2>Tentang Bukudianpinter</h2>
+
+      <p>
+        Bukudianpinter adalah ruang digital
+        untuk mengakses berbagai ebook,
+        panduan, dan materi pembelajaran
+        yang dirancang untuk membantu
+        pengembangan pengetahuan dan potensi.
+      </p>
+
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer class="footer">
+
     <div class="container">
-      <p>© 2026 Bukudianpinter. All rights reserved.</p>
+      © 2026 Bukudianpinter.
+      Semua hak dilindungi.
     </div>
+
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script src="scripts/main.js"></script>
 
 </body>

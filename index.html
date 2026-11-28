@@ -1,184 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Bukudianpinter — Temuin.id</title>
-
-  <meta
-    name="description"
-    content="Temukan sumber daya digital untuk belajar, berkarya, dan berkembang."
-  >
-
-  <link rel="stylesheet" href="styles/main.css">
+  <meta name="theme-color" content="#f4f1ed">
+  <title>Bukudian Pinter — Temuin.id</title>
+  <meta name="description" content="Temukan sumber daya digital untuk belajar, berkarya, dan berkembang.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css?v=2">
 </head>
-
 <body>
-
   <main class="page-shell">
-
-    <!-- HERO -->
-    <section class="hero">
-
+    <section class="hero" aria-labelledby="page-title">
       <div class="hero-content">
-
-        <div class="hero-label">
-          TEMUIN.ID <span>·</span> RESOURCES
-        </div>
-
-        <h1>
-          BUKUDIAN<br>
-          PINTER<span>.</span>
-        </h1>
-
-        <p class="hero-description">
-          Temukan sumber daya digital untuk belajar,
-          berkarya, dan berkembang.
-        </p>
-
+        <p class="hero-label">TEMUIN.ID <span>·</span> RESOURCES</p>
+        <h1 id="page-title">BUKUDIAN<br><span>PINTER</span></h1>
+        <p class="hero-description">Temukan sumber daya digital untuk belajar, berkarya, dan berkembang.</p>
       </div>
 
-      <!-- CSS-ONLY HERO VISUAL -->
-      <div class="hero-visual" aria-hidden="true">
-
-        <div class="visual-decoration decoration-circle"></div>
-        <div class="visual-decoration decoration-line"></div>
-
-        <div class="visual-number">
-          01 <span>—</span> 03
-        </div>
-
-        <div class="editorial-sheet sheet-back">
-          <span class="sheet-label">A PLACE TO</span>
-          <strong>EXPLORE<br>NEW IDEAS.</strong>
-          <span class="sheet-footer">TEMUIN.ID RESOURCES</span>
-        </div>
-
-        <div class="editorial-sheet sheet-front">
-
-          <div class="sheet-top">
-            <span class="sheet-brand">B.</span>
-            <span class="sheet-category">KNOWLEDGE COLLECTION</span>
+      <div class="hero-visual" aria-label="Pratinjau perpustakaan digital Bukudian Pinter">
+        <div class="dashboard-card">
+          <div class="dashboard-topbar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>Digital Resources</span>
           </div>
 
-          <div class="sheet-main">
-            <span class="sheet-eyebrow">LEARN SOMETHING NEW</span>
+          <div class="dashboard-content">
+            <div class="dashboard-heading">
+              <div>
+                <p class="dashboard-eyebrow">RESOURCE OVERVIEW</p>
+                <h2>Digital Library</h2>
+              </div>
+              <span class="dashboard-sparkle" aria-hidden="true">✦</span>
+            </div>
 
-            <h2>
-              GROW<br>
-              THROUGH<br>
-              KNOWLEDGE<span>.</span>
-            </h2>
+            <div class="dashboard-stats">
+              <div class="stat-box">
+                <span class="stat-label">COLLECTION</span>
+                <strong>01</strong>
+                <small>Ebook</small>
+              </div>
+              <div class="stat-box stat-access">
+                <span class="stat-label">ACCESS</span>
+                <strong>∞</strong>
+                <small>Lifetime</small>
+              </div>
+            </div>
 
-            <p>
-              Ideas, insights & digital resources.
-            </p>
+            <div class="dashboard-chart">
+              <div class="chart-heading">
+                <span>Knowledge</span>
+                <strong>Explore more</strong>
+              </div>
+              <div class="chart-area" aria-hidden="true">
+                <div class="chart-trend"></div>
+                <i style="--bar:28%"></i>
+                <i style="--bar:48%"></i>
+                <i style="--bar:43%"></i>
+                <i style="--bar:62%"></i>
+                <i style="--bar:55%"></i>
+                <i style="--bar:78%"></i>
+                <i style="--bar:64%"></i>
+                <i class="bar-highlight" style="--bar:88%"></i>
+              </div>
+            </div>
+
+            <div class="dashboard-status">
+              <span class="status-dot"></span>
+              <span>Your space to learn and grow</span>
+            </div>
           </div>
-
-          <div class="sheet-bottom">
-            <span>READ · LEARN · CREATE</span>
-            <span>↗</span>
-          </div>
-
         </div>
 
-        <div class="visual-sticker sticker-one">
-          <span>✳</span>
+        <div class="floating-cta">
+          <span class="cta-icon" aria-hidden="true">✧</span>
+          <span>
+            <strong>Explore &amp; Learn</strong>
+            <small>Digital resources</small>
+          </span>
         </div>
-
-        <div class="visual-sticker sticker-two">
-          <span>IDEAS</span>
-        </div>
-
-        <div class="visual-caption">
-          A DIGITAL SPACE FOR CURIOUS MINDS
-        </div>
-
       </div>
-
     </section>
 
-
-    <!-- COLLECTION -->
-    <section class="collection" id="koleksi">
-
+    <section class="collection" id="koleksi" aria-labelledby="collection-title">
       <div class="section-heading">
-
-        <div class="section-label">
-          OUR COLLECTION
-        </div>
-
-        <h2>KOLEKSI EBOOK</h2>
-
-        <p>
-          Temukan bacaan dan panduan digital yang
-          bisa membantu perjalanan belajar dan berkembang.
+        <p class="section-label">
+          <span class="section-square" aria-hidden="true"></span>
+          KOLEKSI EBOOK
         </p>
-
+        <h2 id="collection-title" class="visually-hidden">Koleksi Ebook</h2>
       </div>
 
-
       <div class="resource-list">
-
-        <a
-          href="products/ketikahati.html"
-          class="resource-card"
-        >
-
+        <a href="products/ketikahati.html" class="resource-card" aria-label="Buka detail ebook Ketika Hati Bingung">
           <div class="resource-image">
             <img
               src="assets/images/ketika-hati-bingung.jpg"
-              alt="Cover ebook Ketika Hati Bingung"
+              alt="Sampul ebook Ketika Hati Bingung"
+              loading="lazy"
             >
           </div>
 
           <div class="resource-info">
-
-            <span class="resource-category">
-              PENGEMBANGAN DIRI
-            </span>
-
             <h3>Ketika Hati Bingung</h3>
-
-            <p>
-              Panduan memahami ikhtiar istikharah
-              ketika dihadapkan pada pilihan hidup.
-            </p>
-
+            <p>Panduan Istikharah dan Pilihan Hidup</p>
+            <span class="resource-type">Ebook · Digital</span>
           </div>
 
-          <div class="resource-arrow" aria-hidden="true">
-            ↗
-          </div>
-
+          <span class="resource-arrow" aria-hidden="true">›</span>
         </a>
-
       </div>
-
     </section>
 
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
-      <div class="footer-brand">
-        BUKUDIANPINTER<span>.</span>
-      </div>
-
-      <p>
-        A digital resource space by Temuin.id
-      </p>
-
-      <div class="footer-copyright">
-        © 2026 Temuin.id. All rights reserved.
-      </div>
-
+      <strong class="footer-brand">BUKUDIANPINTER</strong>
+      <p>Temukan ruang untuk belajar dan berkembang.</p>
+      <small class="footer-copyright">© 2026 Temuin.id · All rights reserved.</small>
     </footer>
-
   </main>
-
-  <script src="scripts/main.js"></script>
-
 </body>
 </html>

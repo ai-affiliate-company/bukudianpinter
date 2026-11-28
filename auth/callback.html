@@ -1,1 +1,101 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ed">
+  <title>Memproses Login | Bukudian Pinter</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    .callback-wrap {
+      min-height: 75vh;
+      display: grid;
+      place-items: center;
+      padding: 25px;
+    }
+    .callback-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 32px 25px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .callback-card h1 {
+      color: var(--black);
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+    .callback-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    #callback-message {
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+    .callback-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell callback-wrap">
+    <section class="callback-card">
+      <h1>Memproses akses kamu...</h1>
+      <p id="callback-message" role="status" aria-live="polite">
+        Mohon tunggu sebentar.
+      </p>
+      <a id="callback-link" class="callback-link"
+         href="../login.html" hidden>Kembali ke halaman login</a>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+      "https://dkvvsmcljgljkiqenoic.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_5T4FtQAKQstcbLfBx_ubKg_tcmLaEUL";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const message = document.getElementById("callback-message");
+    const link = document.getElementById("callback-link");
+
+    try {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) throw error;
+
+      if (data.session) {
+        message.textContent =
+          "Login berhasil. Kamu akan diarahkan ke beranda.";
+        window.location.replace("../index.html");
+      } else {
+        throw new Error(
+          "Sesi login tidak ditemukan. Silakan minta Magic Link baru."
+        );
+      }
+    } catch (error) {
+      message.textContent = error.message;
+      link.hidden = false;
+    }
+  </script>
+</body>
+</html>
+
